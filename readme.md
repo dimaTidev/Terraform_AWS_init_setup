@@ -7,6 +7,8 @@ It will create:
 - S3 bucket - for storing all the states
 - DynamoDB - for locking
 
+The state file and output of this project will be stored in the created S3 Bucket. The migration from local to the S# bucket in the deployment steps.
+
 ## Prerequisites
 - AWS CLI configured with appropriate credentials
 - Terraform CLI installed
