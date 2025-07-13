@@ -44,14 +44,19 @@ terraform output
    ```hcl
    backend "s3" {
      bucket         = "<BUCKET_NAME>"
-     key            = "setup/terraform.tfstate"
-     region         = "us-east-1"
+     ...
      dynamodb_table = "<DYNAMODB_NAME>"
-     encrypt        = true
+     ...
+   }
+   ```
+2. **Update providers.tf**: Comment out the local backend setup:
+   ```hcl
+   backend "local" {
+     path = "terraform.tfstate"
    }
    ```
 
-2. **Uncomment the backend block** in `providers.tf` (remove the `#` comments)
+3. **Uncomment the backend block** in `providers.tf` (remove the `#` comments)
 
 ### Step 6: Migrate State to S3
 ```bash
@@ -75,6 +80,18 @@ terraform show
 3. Update the `key` path for your specific project (e.g., `project1/terraform.tfstate`)
 
 ## Cleanup
+
+### Step 1: Migrate the state to local files
+Undo Step 5 from the deployment steps
+```bash
+# Migrate S3 bucket state to local
+terraform init -migrate-state
+```
+
+### Step 2: Empty the bucket
+Go to AWS and manualy empty the bucket
+
+### Step 3: Destroy infra
 ```bash
 # Destroy all resources (use with caution)
 terraform destroy
