@@ -1,0 +1,28 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.2.0"
+    }
+  }
+  required_version = ">= 1.0"
+
+  # Comment out after first apply to migrate state to S3
+  backend "local" {
+    path = "terraform.tfstate"
+  }
+  
+  # Uncomment after first apply to migrate state to S3
+  # Replace bucket and dynamodb_table names with yours
+  # backend "s3" {
+  #  bucket         = "<BUCKET_NAME>"
+  #  key            = "setup/terraform.tfstate"
+  #  region         = "us-east-1"
+  #  dynamodb_table = "<DYNAMODB_NAME>"
+  #  encrypt        = true
+  # }
+}
+
+provider "aws" {
+  region = "us-east-1"  # Change this to your preferred AWS region
+} 
