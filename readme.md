@@ -41,6 +41,8 @@ After successful apply, note the outputs:
 terraform output
 ```
 
+### The next steps are optional and only if you want to migrate the state into the same bucket.
+
 ### Step 5: Update Backend Configuration
 1. **Update providers.tf**: Replace placeholder values with actual resource names:
    ```hcl
@@ -51,7 +53,7 @@ terraform output
      ...
    }
    ```
-2. **Update providers.tf**: Comment out the local backend setup:
+2. **Comment out the local backend setup** in `providers.tf` (add the `#` comments)
    ```hcl
    backend "local" {
      path = "terraform.tfstate"
