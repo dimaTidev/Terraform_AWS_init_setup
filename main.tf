@@ -169,6 +169,7 @@ resource "aws_s3_object" "outputs" {
       Project = var.project_name
     }
   )
-  
+
   server_side_encryption = "AES256"
+  content_type           = "application/json"
 } 
