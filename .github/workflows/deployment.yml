@@ -1,0 +1,17 @@
+name: Deployment
+on:
+  workflow_dispatch:
+    inputs:
+      WORD:
+        description: 'Word to log'
+        required: true
+
+jobs:
+  run-first:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log input
+        run: echo "Received WORD=${{ github.event.inputs.WORD }}"
+        
+      - name: Delay 5 seconds
+        run: sleep 5
